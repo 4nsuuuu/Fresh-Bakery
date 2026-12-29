@@ -1,6 +1,6 @@
 # Fresh Bakery — UI/UX Design & Prototype
 
-Interactive UI/UX design and Figma prototype for **Fresh Bakery**, developed by **Orvin's Team (Group 1)** as the Final Exam (UAS) project for **Praktikum Desain UI/UX**.
+Interactive UI/UX design and Figma prototype for **Fresh Bakery**, developed by **Orvin's Team (Group 1)** project for **Praktikum Desain UI/UX**.
 
 ## Links
 - **Live Web Prototype (GitHub Pages):** [Open Live Prototype](https://4nsuuuu.github.io/Fresh-Bakery/)
