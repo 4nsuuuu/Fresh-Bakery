@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Fresh Bakery - UI Prototype</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      overscroll-behavior: none;
+      background-color: #1e1e1e;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .prototype-wrapper {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100dvh;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .loader {
+      position: absolute;
+      color: #aaa;
+      font-size: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      z-index: 1;
+    }
+
+    .spinner {
+      width: 28px;
+      height: 28px;
+      border: 3px solid rgba(255, 255, 255, 0.15);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    iframe {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    iframe.loaded {
+      opacity: 1;
+    }
+
+    .design-link {
+      position: fixed;
+      right: calc(16px + env(safe-area-inset-right));
+      bottom: calc(16px + env(safe-area-inset-bottom));
+      z-index: 10;
+      padding: 8px 14px;
+      background: rgba(30, 30, 30, 0.85);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      font-size: 13px;
+      text-decoration: none;
+      backdrop-filter: blur(6px);
+      transition: background 0.2s ease;
+    }
+
+    .design-link:hover {
+      background: rgba(50, 50, 50, 0.95);
+    }
+  </style>
+</head>
+<body>
+  <div class="prototype-wrapper">
+    <div class="loader" id="loader">
+      <div class="spinner"></div>
+      <span>Loading prototype...</span>
+    </div>
+
+    <iframe
+      id="figma-frame"
+      src="https://embed.figma.com/proto/Oxzl0nkEux7xJjsAuW9IhF/UI---Fresh-Bakery?node-id=63-91&starting-point-node-id=63%3A91&scaling=scale-down&embed-host=share"
+      allowfullscreen>
+    </iframe>
+
+    <a
+      class="design-link"
+      href="https://www.figma.com/design/Oxzl0nkEux7xJjsAuW9IhF/UI---Fresh-Bakery?m=auto&t=qIXd9uvR5Wlr2Ae4-6"
+      target="_blank"
+      rel="noopener noreferrer">
+      View Figma Design ↗
+    </a>
+  </div>
+
+  <script>
+    const frame = document.getElementById('figma-frame');
+    const loader = document.getElementById('loader');
+
+    frame.addEventListener('load', () => {
+      frame.classList.add('loaded');
+      loader.style.display = 'none';
+    });
+  </script>
+</body>
+</html>
